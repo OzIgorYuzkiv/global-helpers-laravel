@@ -1,0 +1,25 @@
+{
+  "name": "crmoz/global-helpers-laravel",
+  "description": "Different helpers functions for laravel projects",
+  "keywords": [
+    "laravel",
+    "helpers"
+  ],
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Dinisimys"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "GlobalHelpers\\": "src/"
+    }
+  },
+  "require": {
+    "php": ">=7.0.0",
+    "illuminate/support": "5.5.x"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
