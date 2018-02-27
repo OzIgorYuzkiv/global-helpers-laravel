@@ -10,5 +10,6 @@
 ]
 ```
 Установить пакет с помощью Composer:
+
 ```composer require crmoz/global-helpers-laravel:dev-master```
 
