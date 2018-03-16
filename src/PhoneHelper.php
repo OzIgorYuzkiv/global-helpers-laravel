@@ -14,20 +14,9 @@ class PhoneHelper
      */
     public static function format($phone)
     {
-        if (is_null($phone)) {
-            return $phone;
-        }
 
         //Очищаем строку от пробелов и знаков -,)(
-        $clearPhone = preg_replace('!\s+|-|\(|\)!', '', $phone);
-
-        preg_match('!\d+!', $clearPhone, $match);
-
-        if (empty($match) || mb_strlen(head($match)) < 9) {
-            return null;
-        }
-
-        $number = head($match);
+        $number = self::clearSymbols($phone);
 
         $begin = mb_substr($number, 0, 2);
 
@@ -179,6 +168,24 @@ class PhoneHelper
                 return mb_strlen($number) == 10 ? '+7' . $number : null;
         }
 
+    }
+
+
+    public static function clearSymbols($phone)
+    {
+        if (is_null($phone)) {
+            return $phone;
+        }
+
+        $clearPhone = preg_replace('!\s+|-|\(|\)!', '', $phone);
+
+        preg_match('!\d+!', $clearPhone, $match);
+
+        if (empty($match) || mb_strlen(head($match)) < 9) {
+            return null;
+        }
+
+        return head($match);
     }
 
 }
