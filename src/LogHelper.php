@@ -8,10 +8,26 @@ class LogHelper
 {
 
     public static function exception($exception) {
-        Log::error("Exception information:\n code: {$exception->getCode()}\n message: {$exception->getMessage()} \n file: {$exception->getFile()}\n line:{$exception->getLine()}");
+        self::exceptionCustomMessage("Exception",$exception);
     }
 
     public static function error($message) {
+
         Log::error($message);
     }
+
+    public static function exceptionToText(\Exception $exception) {
+        return
+            "type: " .  get_class($exception) .
+            "code: " . $exception->getCode() .
+            "message: " . $exception->getMessage() .
+            "file: " .  $exception->getFile() .
+            "line: " .  $exception->getLine();
+    }
+
+    public static function exceptionCustomMessage($message,\Exception $exception) {
+        self::error("$message:", self::exceptionToText($exception));
+    }
+
+
 }
