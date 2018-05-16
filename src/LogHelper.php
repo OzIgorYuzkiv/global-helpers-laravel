@@ -19,10 +19,10 @@ class LogHelper
     public static function exceptionToText(\Exception $exception) {
         return
             "type: " .  get_class($exception) .
-            "code: " . $exception->getCode() .
-            "message: " . $exception->getMessage() .
-            "file: " .  $exception->getFile() .
-            "line: " .  $exception->getLine();
+            "| code: " . $exception->getCode() .
+            "| message: " . $exception->getMessage() .
+            "| file: " .  $exception->getFile() .
+            "| line: " .  $exception->getLine();
     }
 
     public static function exceptionCustomMessage($message,\Exception $exception) {
