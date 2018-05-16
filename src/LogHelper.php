@@ -29,5 +29,9 @@ class LogHelper
         self::error("$message:", self::exceptionToText($exception));
     }
 
+    public static function dump(\Exception $exception) {
+        dump(self::exceptionToText($exception));
+    }
+
 
 }
