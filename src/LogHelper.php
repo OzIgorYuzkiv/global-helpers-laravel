@@ -26,7 +26,7 @@ class LogHelper
     }
 
     public static function exceptionCustomMessage($message,\Exception $exception) {
-        self::error("$message:", self::exceptionToText($exception));
+        self::error("$message:" .  self::exceptionToText($exception));
     }
 
     public static function dump(\Exception $exception) {
