@@ -13,7 +13,7 @@
   ],
   "require": {
     "php": ">=7.0.0",
-    "illuminate/support": "5.5.x"
+    "illuminate/support": ">=5.5.x"
   },
   "autoload": {
     "psr-4": {
