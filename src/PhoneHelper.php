@@ -18,6 +18,8 @@ class PhoneHelper
         //Очищаем строку от пробелов и знаков -,)(
         $number = self::clearSymbols($phone);
 
+        dd($number);
+
         $begin = mb_substr($number, 0, 2);
 
         switch ($begin) {
@@ -177,11 +179,12 @@ class PhoneHelper
             return $phone;
         }
 
-        $clearPhone = preg_replace('!\s+|-|\(|\)!', '', $phone);
+        $clearPhone = preg_replace('!\s+|\+|-|\(|\)!', '', $phone);
 
-        preg_match('!\d+!', $clearPhone, $match);
+        preg_match('/^\d{9,}/', $clearPhone, $match);
 
-        if (empty($match) || mb_strlen(head($match)) < 9) {
+
+        if (empty($match)) {
             return null;
         }
 
