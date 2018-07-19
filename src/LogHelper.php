@@ -12,8 +12,11 @@ class LogHelper
     }
 
     public static function error($message) {
-
         Log::error($message);
+    }
+
+    public static function info($message) {
+        Log::info($message);
     }
 
     public static function exceptionToText(\Exception $exception) {
