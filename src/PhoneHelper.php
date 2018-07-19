@@ -18,7 +18,6 @@ class PhoneHelper
         //Очищаем строку от пробелов и знаков -,)(
         $number = self::clearSymbols($phone);
 
-        dd($number);
 
         $begin = mb_substr($number, 0, 2);
 
