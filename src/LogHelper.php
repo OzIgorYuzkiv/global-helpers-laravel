@@ -36,5 +36,8 @@ class LogHelper
         dump(self::exceptionToText($exception));
     }
 
-
+    public static function variable($variable)
+    {
+        Log::info('Logged variable: ' . print_r($variable, true));
+    }
 }
