@@ -25,7 +25,7 @@
 ``'logger_driver' => 'db' ``
 
 Для отслеживания логов будет роут:
-`http::/site.com/global-helpers/logs`
+`http://site.com/global-helpers/logs`
 
 Этот url нужно использовать в http://proj.crmoz.com
 
