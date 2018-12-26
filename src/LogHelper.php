@@ -16,7 +16,7 @@ class LogHelper
                 'file' => $exception->getFile(),
                 'line' => $exception->getLine(),
                 'message' => $exception->getMessage(),
-                'trace' => $exception->getTrace()
+                'trace' => json_encode($exception->getTrace())
             ]);
         }
     }

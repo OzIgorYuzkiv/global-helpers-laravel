@@ -11,9 +11,10 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider {
     public function boot(Router $router)
     {
         $this->publishes([
-            __DIR__.'/../config' => config_path('global-helpers'),
+            __DIR__.'/config' => config_path('global-helpers'),
         ]);
 
+        $this->loadMigrationsFrom(__DIR__.'/migrations');
         $this->registerRoutes($router);
         $this->registerMiddleware($router);
 
