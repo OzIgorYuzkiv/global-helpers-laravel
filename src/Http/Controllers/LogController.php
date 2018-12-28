@@ -37,4 +37,27 @@ class LogController extends Controller
         }
         
     }
+
+    public function filters(Request $request)
+    {
+        try {
+            $limit = $request->get('per_page',50);
+            $offset =  ($request->get('page',1) - 1) * $limit;
+            $query = Log::limit($limit)
+                ->offset($offset)
+                ->latest();
+            if($request->has('filters.from.date')) {
+                $dateFrom = $request->input('filters.from.date') . ' ' . $request->input('filters.from.time');
+                $query->where('created_at','>=',$dateFrom);
+            }
+            return ResponseJson::responseArray([
+                'records' => $query->get(),
+                'count' => Log::count()
+            ]);
+        } catch (\Exception $exception) {
+            LogHelper::exception($exception);
+            return ResponseJson::responseException($exception,true);
+        }
+
+    }
 }
