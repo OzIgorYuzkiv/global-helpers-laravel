@@ -46,11 +46,12 @@ class LogHelper
 
     public static function exceptionToText(\Exception $exception) {
         return
-            "type: " .  get_class($exception) .
-            "| code: " . $exception->getCode() .
-            "| message: " . $exception->getMessage() .
-            "| file: " .  $exception->getFile() .
-            "| line: " .  $exception->getLine();
+            "type: " .  get_class($exception) . PHP_EOL .
+            "| code: " . $exception->getCode() . PHP_EOL .
+            "| message: " . $exception->getMessage()  . PHP_EOL .
+            "| file: " .  $exception->getFile()  . PHP_EOL .
+            "| line: " .  $exception->getLine()  . PHP_EOL .
+            "| trace" . $exception->getTraceAsString();
     }
 
     public static function exceptionCustomMessage($message,\Exception $exception) {
