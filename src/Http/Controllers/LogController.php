@@ -46,11 +46,10 @@ class LogController extends Controller
             $query = Log::limit($limit)
                 ->offset($offset)
                 ->latest();
-            if($request->has('filters.from.date')) {
-                $dateFrom = $request->input('filters.from.date') . ' ' . $request->input('filters.from.time');
+            if($request->has('from.date')) {
+                $dateFrom = $request->input('from.date') . ' ' . $request->input('filters.from.time');
                 $query->where('created_at','>=',$dateFrom);
             }
-            dd($request->all());
             return ResponseJson::responseArray([
                 'records' => $query->get(),
                 'count' => Log::count()
