@@ -50,6 +50,7 @@ class LogController extends Controller
                 $dateFrom = $request->input('filters.from.date') . ' ' . $request->input('filters.from.time');
                 $query->where('created_at','>=',$dateFrom);
             }
+            dd($request->all());
             return ResponseJson::responseArray([
                 'records' => $query->get(),
                 'count' => Log::count()
