@@ -47,8 +47,12 @@ class LogController extends Controller
                 ->offset($offset)
                 ->latest();
             if($request->has('from.date')) {
-                $dateFrom = $request->input('from.date') . ' ' . $request->input('filters.from.time');
+                $dateFrom = $request->input('from.date') . ' ' . $request->input('from.time');
                 $query->where('created_at','>=',$dateFrom);
+            }
+            if($request->has('to.date')) {
+                $dateTo = $request->input('to.date') . ' ' . $request->input('to.time');
+                $query->where('created_at','<=',$dateTo);
             }
             return ResponseJson::responseArray([
                 'records' => $query->get(),
