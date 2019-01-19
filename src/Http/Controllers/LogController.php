@@ -48,17 +48,17 @@ class LogController extends Controller
                 ->offset($offset)
                 ->latest();
             $fromDate = $request->input('from.date');
-            if(!is_null($fromDate)) {
+            if(!empty($fromDate)) {
                 $fromDate .= ' ' . $request->input('from.time','00:00');
                 $query->where('created_at','>=',$fromDate);
             }
             $toDate = $request->has('to.date');
-            if(!is_null($toDate)) {
+            if(!empty($toDate)) {
                 LogHelper::info(gettype($toDate));
                 $toDate .= ' ' . $request->input('to.time','00:00');
-                $query->where('created_at','<=',$dateTo);
+                $query->where('created_at','<=',$toDate);
             }
-            if(!is_null($request->has('company'))) {
+            if(!empty($request->has('company'))) {
                 $query->where('code','like','company_' . $request->input('company') . '_%');
             }
             LogHelper::info($query->toSql());
