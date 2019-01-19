@@ -46,7 +46,7 @@ class LogController extends Controller
             $query = Log::limit($limit)
                 ->offset($offset)
                 ->latest();
-            LogHelper::info('=' . is_null($request->input('from.date') ? 'null' : 'not null') . '=');
+            LogHelper::info('=' . (is_null($request->input('from.date')) ? 'null' : 'not null') . '=');
             if(!is_null($request->input('from.date'))) {
                 $dateFrom = $request->input('from.date') . ' ' . $request->input('from.time','00:00');
                 $query->where('created_at','>=',$dateFrom);
