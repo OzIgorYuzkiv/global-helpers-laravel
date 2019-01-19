@@ -42,7 +42,7 @@ class LogController extends Controller
     public function filters(Request $request)
     {
         try {
-            LogHelper::info(typeOf($request->input('to.date')));
+            LogHelper::info(gettype($request->input('to.date')));
             $limit = $request->get('per_page',15);
             $offset =  ($request->get('page',1) - 1) * $limit;
             $query = Log::limit($limit)
