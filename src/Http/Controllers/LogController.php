@@ -40,9 +40,8 @@ class LogController extends Controller
 
     public function filters(Request $request)
     {
-        LogHelper::info($request->input('company'));
         try {
-            $limit = $request->get('per_page',50);
+            $limit = $request->get('per_page',15);
             $offset =  ($request->get('page',1) - 1) * $limit;
             $query = Log::limit($limit)
                 ->offset($offset)
@@ -58,6 +57,7 @@ class LogController extends Controller
             if($request->has('company')) {
                 $query->where('code','like','company_' . $request->input('company') . '_%');
             }
+            LogHelper::info($query->toSql());
             return ResponseJson::responseArray([
                 'records' => $query->get(),
                 'count' => Log::count()
