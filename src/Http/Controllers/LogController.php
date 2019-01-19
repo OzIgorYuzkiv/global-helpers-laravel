@@ -54,7 +54,7 @@ class LogController extends Controller
             }
             $toDate = $request->has('to.date');
             if(!empty($toDate)) {
-                LogHelper::info(gettype($toDate));
+                LogHelper::info($toDate);
                 $toDate .= ' ' . $request->input('to.time','00:00');
                 $query->where('created_at','<=',$toDate);
             }
