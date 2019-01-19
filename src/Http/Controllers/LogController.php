@@ -40,6 +40,7 @@ class LogController extends Controller
 
     public function filters(Request $request)
     {
+        LogHelper::info($request->input('company'));
         try {
             $limit = $request->get('per_page',50);
             $offset =  ($request->get('page',1) - 1) * $limit;
