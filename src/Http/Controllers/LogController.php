@@ -54,6 +54,9 @@ class LogController extends Controller
                 $dateTo = $request->input('to.date') . ' ' . $request->input('to.time');
                 $query->where('created_at','<=',$dateTo);
             }
+            if($request->has('company')) {
+                $query->where('code','like','company_' . $request->input('company') . '_%');
+            }
             return ResponseJson::responseArray([
                 'records' => $query->get(),
                 'count' => Log::count()
