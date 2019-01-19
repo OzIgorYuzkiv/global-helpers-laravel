@@ -41,6 +41,7 @@ class LogController extends Controller
     public function filters(Request $request)
     {
         try {
+            LogHelper::info(json_encode($request->all()));
             $limit = $request->get('per_page',15);
             $offset =  ($request->get('page',1) - 1) * $limit;
             $query = Log::limit($limit)
@@ -51,9 +52,7 @@ class LogController extends Controller
                 $query->where('created_at','>=',$dateFrom);
             }
             if(!is_null($request->has('to.date'))) {
-                LogHelper::info('=' . (is_null($request->input('to.date')) ? 'null' : 'not null') . '=');
                 $dateTo = $request->input('to.date') . ' ' . $request->input('to.time','00:00');
-                LogHelper::info('=' . $dateTo . '=');
                 $query->where('created_at','<=',$dateTo);
             }
             if(!is_null($request->has('company'))) {
