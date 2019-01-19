@@ -46,13 +46,14 @@ class LogController extends Controller
             $query = Log::limit($limit)
                 ->offset($offset)
                 ->latest();
-            LogHelper::info('=' . (is_null($request->input('to.date')) ? 'null' : 'not null') . '=');
             if(!is_null($request->input('from.date'))) {
                 $dateFrom = $request->input('from.date') . ' ' . $request->input('from.time','00:00');
                 $query->where('created_at','>=',$dateFrom);
             }
             if(!is_null($request->has('to.date'))) {
+                LogHelper::info('=' . (is_null($request->input('to.date')) ? 'null' : 'not null') . '=');
                 $dateTo = $request->input('to.date') . ' ' . $request->input('to.time','00:00');
+                LogHelper::info('=' . $dateTo . '=');
                 $query->where('created_at','<=',$dateTo);
             }
             if(!is_null($request->has('company'))) {
