@@ -14,6 +14,7 @@ use GlobalHelpers\LogHelper;
 use GlobalHelpers\Models\Log;
 use GlobalHelpers\ResponseJson;
 use Illuminate\Http\Request;
+use function PHPSTORM_META\type;
 
 class LogController extends Controller
 {
@@ -41,7 +42,7 @@ class LogController extends Controller
     public function filters(Request $request)
     {
         try {
-            LogHelper::info(json_encode($request->all()));
+            LogHelper::info(typeOf($request->input('to.date')));
             $limit = $request->get('per_page',15);
             $offset =  ($request->get('page',1) - 1) * $limit;
             $query = Log::limit($limit)
