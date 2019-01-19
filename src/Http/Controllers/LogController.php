@@ -42,18 +42,20 @@ class LogController extends Controller
     public function filters(Request $request)
     {
         try {
-            LogHelper::info(gettype($request->input('to.date')));
             $limit = $request->get('per_page',15);
             $offset =  ($request->get('page',1) - 1) * $limit;
             $query = Log::limit($limit)
                 ->offset($offset)
                 ->latest();
-            if(!is_null($request->input('from.date'))) {
-                $dateFrom = $request->input('from.date') . ' ' . $request->input('from.time','00:00');
-                $query->where('created_at','>=',$dateFrom);
+            $fromDate = $request->input('from.date');
+            if(!is_null($fromDate)) {
+                $fromDate .= ' ' . $request->input('from.time','00:00');
+                $query->where('created_at','>=',$fromDate);
             }
-            if(!is_null($request->has('to.date'))) {
-                $dateTo = $request->input('to.date') . ' ' . $request->input('to.time','00:00');
+            $toDate = $request->has('to.date');
+            if(!is_null($toDate)) {
+                LogHelper::info(gettype($toDate));
+                $toDate .= ' ' . $request->input('to.time','00:00');
                 $query->where('created_at','<=',$dateTo);
             }
             if(!is_null($request->has('company'))) {
