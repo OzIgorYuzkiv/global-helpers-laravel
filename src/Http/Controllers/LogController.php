@@ -54,13 +54,12 @@ class LogController extends Controller
             }
             $toDate = $request->input('to.date');
             if(!empty($toDate)) {
-                LogHelper::info($toDate);
                 $toDate .= ' ' . $request->input('to.time','00:00');
                 $query->where('created_at','<=',$toDate);
             }
-            $toDate = $request->input('company');
-            if(!empty($request->has('company'))) {
-                $query->where('code','like','company_' . $request->input('company') . '_%');
+            $company = $request->input('company');
+            if(!empty($company)) {
+                $query->where('code','like','company_' . $company . '_%');
             }
             LogHelper::info($query->toSql());
             return ResponseJson::responseArray([
