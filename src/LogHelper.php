@@ -59,7 +59,7 @@ class LogHelper
             "message" => $exception->getMessage() . PHP_EOL,
             "file" => $exception->getFile() . PHP_EOL,
             "line" => $exception->getLine() . PHP_EOL,
-
+            "trace" => $exception->getTraceAsString()
         ];
     }
 
@@ -80,7 +80,7 @@ class LogHelper
     }
 
     public static function dump(\Exception $exception) {
-        dump(self::exceptionToText($exception));
+        dump(self::exceptionToArray($exception));
     }
 
     public static function variable($variable)
