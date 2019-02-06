@@ -90,6 +90,9 @@ class LogHelper
 
     public static function writeToDb($record)
     {
+        if(key_exists('trace',$record)) {
+            $record['trace'] = json_encode($record['trace']);   
+        }
         \GlobalHelpers\Models\Log::create($record);
     }
 }
