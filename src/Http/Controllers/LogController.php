@@ -87,7 +87,7 @@ class LogController extends Controller
                     Log::whereIn('id',$ids)->delete();
                 }
                 DB::commit();
-                $records = LogHelper::limit($limit)->get();
+                $records = Log::limit($limit)->get();
             } else {
                 Log::truncate();
                 return ResponseJson::responseArray([
