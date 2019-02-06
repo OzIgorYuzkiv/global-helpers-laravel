@@ -14,6 +14,7 @@ use GlobalHelpers\LogHelper;
 use GlobalHelpers\Models\Log;
 use GlobalHelpers\ResponseJson;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use function PHPSTORM_META\type;
 
 class LogController extends Controller
@@ -42,7 +43,7 @@ class LogController extends Controller
     public function filters(Request $request)
     {
         try {
-            $limit = $request->get('per_page',15);
+            $limit = $request->get('per_page',20);
             $offset =  ($request->get('page',1) - 1) * $limit;
             $query = Log::limit($limit)
                 ->offset($offset)
@@ -61,9 +62,10 @@ class LogController extends Controller
             if(!empty($company)) {
                 $query->where('code','like','company_' . $company . '_%');
             }
+            $records = $query->get();
             return ResponseJson::responseArray([
-                'records' => $query->get(),
-                'count' => Log::count()
+                'records' => $records,
+                'count' => count($records)
             ]);
         } catch (\Exception $exception) {
             LogHelper::exception($exception);
@@ -72,13 +74,30 @@ class LogController extends Controller
 
     }
 
-    public function clear()
+    public function clear(Request $request)
     {
         try {
-            Log::truncate();
+            $limit = $request->get('per_page',20);
+            $idsChunk = $request->input('ids',[]);
+            $records = [];
+            if(count($ids)) {
+                $idsChunk = array_chunk($idsChunk,50);
+                DB::beginTransaction();
+                foreach ($idsChunk as $ids) {
+                    Log::whereIn('id',$ids)->delete();
+                }
+                DB::commit();
+            } else {
+                Log::truncate();
+                return ResponseJson::responseArray([
+                    'records' => [],
+                    'count' => 0
+                ]);
+            }
+
             return ResponseJson::responseArray([
-                'records' => [],
-                'count' => 0
+                'records' => $records,
+                'count' => Log::count()
             ]);
         } catch (\Exception $exception) {
             LogHelper::exception($exception);
