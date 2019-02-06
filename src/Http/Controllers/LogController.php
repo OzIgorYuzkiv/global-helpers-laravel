@@ -61,7 +61,6 @@ class LogController extends Controller
             if(!empty($company)) {
                 $query->where('code','like','company_' . $company . '_%');
             }
-            LogHelper::info($query->toSql());
             return ResponseJson::responseArray([
                 'records' => $query->get(),
                 'count' => Log::count()
@@ -72,4 +71,20 @@ class LogController extends Controller
         }
 
     }
+
+    public function clear()
+    {
+        try {
+
+            return ResponseJson::responseArray([
+                'records' => $query->get(),
+                'count' => Log::count()
+            ]);
+        } catch (\Exception $exception) {
+            LogHelper::exception($exception);
+            return ResponseJson::responseException($exception,true);
+        }
+
+    }
+
 }
