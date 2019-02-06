@@ -75,10 +75,10 @@ class LogController extends Controller
     public function clear()
     {
         try {
-
+            Log::truncate();
             return ResponseJson::responseArray([
-                'records' => $query->get(),
-                'count' => Log::count()
+                'records' => [],
+                'count' => 0
             ]);
         } catch (\Exception $exception) {
             LogHelper::exception($exception);
