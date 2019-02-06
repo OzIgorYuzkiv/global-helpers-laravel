@@ -54,21 +54,12 @@ class LogHelper
         $companyId = cache('current_company_id');
         $code = (is_null($companyId) ? '' : 'company_' . $companyId . '_') . $exception->getCode();
         return [
-<<<<<<< HEAD
             "type" => get_class($exception),
             "code" => $code,
             "message" => $exception->getMessage(),
             "file" => $exception->getFile(),
             "line" => $exception->getLine(),
             "trace" => $exception->getTrace()
-=======
-            "type" => get_class($exception) . PHP_EOL,
-            "code" => $code . PHP_EOL,
-            "message" => $exception->getMessage() . PHP_EOL,
-            "file" => $exception->getFile() . PHP_EOL,
-            "line" => $exception->getLine() . PHP_EOL,
-            "trace" => $exception->getTraceAsString()
->>>>>>> 3e46f9e0127f3165b61b59c0806860080a17969b
         ];
     }
 
