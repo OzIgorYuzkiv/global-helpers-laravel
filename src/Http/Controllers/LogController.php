@@ -80,7 +80,7 @@ class LogController extends Controller
             $limit = $request->get('per_page',20);
             $idsChunk = $request->input('ids',[]);
             $records = [];
-            if(count($ids)) {
+            if(count($idsChunk)) {
                 $idsChunk = array_chunk($idsChunk,50);
                 DB::beginTransaction();
                 foreach ($idsChunk as $ids) {
