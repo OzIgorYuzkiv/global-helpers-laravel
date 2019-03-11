@@ -24,13 +24,13 @@ class ResponseJson
         return count($this->validator->messages());
     }
 
-    public function error() {
+    public function error($httpCode = 500) {
         return self::responseArray([
             'error' => [
                 'code' => 'vjson',
                 'message' => $this->validator->errors()
             ]
-        ],500);
+        ],$httpCode);
 
     }
 
