@@ -2,6 +2,7 @@
 
 namespace GlobalHelpers;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class ResponseJson
@@ -34,7 +35,15 @@ class ResponseJson
 
     }
 
-    public static function responseException(\Exception $exception,$returnMessage = false) {
+    public static function responseException(\Exception $exception,$returnMessage = false, $toLog = false,$dbRollback = false) {
+        if($toLog) {
+            LogHelper::exception($exception);
+        }
+
+        if($dbRollback) {
+            DB::rollback();
+        }
+
         return self::responseArray([
             'error' => [
                 'code' => 'system',
@@ -74,6 +83,23 @@ class ResponseJson
                 'message' => $messages
             ]
         ],$httpCode);
+    }
+
+    public static function responseSuccess($data = [], $message = '',$httpCode = 200)
+    {
+        $response = [
+            'result' => 'success'
+        ];
+
+        if(!empty($data)) {
+            $response['data'] = $data;
+        }
+        if(!empty($message)) {
+            $response['message'] = $message;
+        }
+
+
+        return self::responseArray($response,$httpCode);
     }
 
 
