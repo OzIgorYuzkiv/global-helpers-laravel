@@ -23,7 +23,7 @@ class LogHelper
         $pathFile = !is_null($companyId) ? 'logs/company_' . $companyId . '/laravel.log' : 'logs/laravel.log';
         $formatter = new LineFormatter();
         $formatter->allowInlineLineBreaks();
-        $stream = new StreamHandler(storage_path($pathFile), Logger::ERROR);
+        $stream = new StreamHandler(storage_path($pathFile), Logger::CRITICAL);
         $stream->setFormatter($formatter);
         $log = new Logger('log');
         $log->pushHandler($stream);
