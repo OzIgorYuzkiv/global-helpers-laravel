@@ -51,6 +51,15 @@ class ApiRest
         return $this->json;
     }
 
+
+    /**
+     * @return array
+     */
+    public function getHeaders(): array
+    {
+        return $this->headers;
+    }
+    
     /**
      * @param string $method
      */
@@ -73,6 +82,7 @@ class ApiRest
             $this->getMethod(),
             $this->getUrl(),
             [
+                'headers' => $this->getHeaders(),
                 'json' => $this->getJson()
             ]
         );
