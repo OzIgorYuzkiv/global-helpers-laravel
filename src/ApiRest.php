@@ -15,6 +15,8 @@ class ApiRest
     protected $url = 'https://api.com';
 
     protected $json = [];
+    
+    protected $query = [];
 
     protected $method = 'GET';
 
@@ -35,6 +37,29 @@ class ApiRest
         $this->json[$key] = $value;
     }
 
+    public function addToQuery($key,$value)
+    {
+        $this->query[$key] = $value;
+    }
+
+
+    /**
+     * @param array $query
+     */
+    public function setQuery(array $query): void
+    {
+        $this->query = $query;
+    }
+
+
+    /**
+     * @return array
+     */
+    public function getQuery(): array
+    {
+        return $this->query;
+    }
+    
     public function setJson($json)
     {
         $this->json = $json;
@@ -83,7 +108,8 @@ class ApiRest
             $this->getUrl(),
             [
                 'headers' => $this->getHeaders(),
-                'json' => $this->getJson()
+                'json' => $this->getJson(),
+                'query' => $this->getQuery(
             ]
         );
     }
