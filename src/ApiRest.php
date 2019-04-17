@@ -160,6 +160,6 @@ class ApiRest
     public function responseJson()
     {
         $response = $this->request();
-        return json_decode($response->getBody()->getContents());
+        return json_decode($response->getBody()->getContents(),true);
     }
 }
