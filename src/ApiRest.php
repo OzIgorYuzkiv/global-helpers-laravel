@@ -22,6 +22,8 @@ class ApiRest
 
     protected $headers = [];
 
+    protected $formParams = [];
+
     public function addToUrl(string $subUrl)
     {
         $this->url .= $subUrl;
@@ -101,17 +103,58 @@ class ApiRest
         return $this->method;
     }
 
+    /**
+     * @param array $headers
+     */
+    public function setHeaders(array $headers): void
+    {
+        $this->headers = $headers;
+    }
+
+
+    /**
+     * @param array $formParams
+     */
+    public function setFormParams(array $formParams): void
+    {
+        $this->formParams = $formParams;
+    }
+
+    /**
+     * @return array
+     */
+    public function getFormParams(): array
+    {
+        return $this->formParams;
+    }
+
+    public function addFormParams($key,$value): array
+    {
+        return $this->formParams[$key] = $value;
+    }
+
+    public function clear()
+    {
+        $this->setQuery([]);
+        $this->setJson([]);
+        $this->setHeaders([]);
+        $this->setFormParams([]);
+    }
+
     public function request()
     {
-        return GuzzleSingleton::getInstance()->getHttpClient()->request(
+        $response = GuzzleSingleton::getInstance()->getHttpClient()->request(
             $this->getMethod(),
             $this->getUrl(),
             [
                 'headers' => $this->getHeaders(),
                 'json' => $this->getJson(),
-                'query' => $this->getQuery(
+                'query' => $this->getQuery(),
+                'form_params' => $this->getFormParams()
             ]
         );
+        $this->clear();
+        return $response;
     }
 
     public function responseJson()
