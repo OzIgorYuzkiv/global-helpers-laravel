@@ -14,6 +14,8 @@ class ApiRest
 {
     protected $url = 'https://api.com';
 
+    protected $fullUrl = '';
+
     protected $json = [];
     
     protected $query = [];
@@ -24,9 +26,11 @@ class ApiRest
 
     protected $formParams = [];
 
-    public function addToUrl(string $subUrl)
+    protected $body = [];
+
+    public function addToUrl($subUrl)
     {
-        $this->url .= $subUrl;
+        $this->fullUrl .= $subUrl;
     }
 
     public function addToHeaders($header,$value)
@@ -68,9 +72,17 @@ class ApiRest
     }
 
 
+    /**
+     * @param string $url
+     */
+    public function setUrl(string $url): void
+    {
+        $this->fullUrl = $url;
+    }
+
     public function getUrl()
     {
-        return $this->url;
+        return $this->url . $this->fullUrl;
     }
 
     public function getJson()
@@ -128,9 +140,31 @@ class ApiRest
         return $this->formParams;
     }
 
-    public function addFormParams($key,$value): array
+    public function addFormParams($key,$value)
     {
-        return $this->formParams[$key] = $value;
+        $this->formParams[$key] = $value;
+    }
+
+
+    /**
+     * @param array $body
+     */
+    public function setBody(array $body): void
+    {
+        $this->body = $body;
+    }
+
+    /**
+     * @return array
+     */
+    public function getBody(): array
+    {
+        return $this->body;
+    }
+
+    public function addToBody($key,$value)
+    {
+        $this->body[$key] = $value;
     }
 
     public function clear()
@@ -139,19 +173,30 @@ class ApiRest
         $this->setJson([]);
         $this->setHeaders([]);
         $this->setFormParams([]);
+        $this->setBody([]);
+        $this->setUrl('');
     }
 
     public function request()
     {
+        $options = [
+            'headers' => $this->getHeaders(),
+            'query' => $this->getQuery()
+        ];
+
+        if(!empty($this->getBody())) {
+            $options['body'] = $this->getBody();
+        } elseif(!empty($this->getJson())) {
+            $options['json'] = $this->getJson();
+        } elseif(!empty($this->getFormParams())) {
+            $options['form_params'] = $this->getFormParams();
+        }
+
+        
         $response = GuzzleSingleton::getInstance()->getHttpClient()->request(
             $this->getMethod(),
             $this->getUrl(),
-            [
-                'headers' => $this->getHeaders(),
-                'json' => $this->getJson(),
-                'query' => $this->getQuery(),
-                'form_params' => $this->getFormParams()
-            ]
+            $options
         );
         $this->clear();
         return $response;
