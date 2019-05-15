@@ -28,6 +28,8 @@ class ApiRest
 
     protected $body = [];
 
+    protected $httpErrors = true;
+
     public function addToUrl($subUrl)
     {
         $this->fullUrl .= $subUrl;
@@ -191,6 +193,8 @@ class ApiRest
         } elseif(!empty($this->getFormParams())) {
             $options['form_params'] = $this->getFormParams();
         }
+
+        $options['http_errors'] = $this->httpErrors;
 
         
         $response = GuzzleSingleton::getInstance()->getHttpClient()->request(
