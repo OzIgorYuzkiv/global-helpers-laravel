@@ -30,6 +30,7 @@ class ApiRest
 
     protected $httpErrors = true;
 
+
     public function addToUrl($subUrl)
     {
         $this->fullUrl .= $subUrl;
@@ -156,6 +157,7 @@ class ApiRest
         $this->body = $body;
     }
 
+
     /**
      * @return array
      */
@@ -196,13 +198,16 @@ class ApiRest
 
         $options['http_errors'] = $this->httpErrors;
 
-        
+        $url = $this->getUrl();
+        $method =  $this->getMethod();
+        $this->clear();
+
         $response = GuzzleSingleton::getInstance()->getHttpClient()->request(
-            $this->getMethod(),
-            $this->getUrl(),
+            $method,
+            $url,
             $options
         );
-        $this->clear();
+
         return $response;
     }
 
