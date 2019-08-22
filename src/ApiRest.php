@@ -173,6 +173,7 @@ class ApiRest
 
     public function clear()
     {
+        $this->setMethod('GET');
         $this->setQuery([]);
         $this->setJson([]);
         $this->setHeaders([]);
