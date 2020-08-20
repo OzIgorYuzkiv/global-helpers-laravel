@@ -2,6 +2,7 @@
 
 namespace GlobalHelpers;
 
+use App\Models\ProductDetailsSalesOrder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -13,7 +14,11 @@ class ResponseJson
     protected $request;
 
     public function __construct($request,$rules=[],$messages=[]) {
-        $this->request = $request->all();
+        if (is_array($request)) {
+            $this->request = $request;
+        } else {
+            $this->request = $request->all();
+        }
         $this->validator = Validator::make($this->request, $rules,$messages);
     }
 
@@ -91,7 +96,7 @@ class ResponseJson
             'result' => 'success'
         ];
 
-        if(!empty($data)) {
+        if(is_array($data) || !empty($data)) {
             $response['data'] = $data;
         }
         if(!empty($message)) {
