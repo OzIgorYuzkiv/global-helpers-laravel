@@ -58,12 +58,17 @@ class ZohoExtensionDelugeAPI extends ApiRest
         return parent::responseJson();
     }
 
-    public function executeFuntion($function,$json = [])
+    public function executeFuntion($function,$query = [],$json = [],$body = [])
     {
         $this->addToUrl('functions/'.$this->extensionNameSpace.$function.'/actions/execute');
         $this->setMethod('POST');
+        if(!empty($query)) {
+            $this->setQuery($query);
+        }
         if(!empty($json)) {
             $this->setJson($json);
+        } elseif (!empty($body)) {
+            $this->setBody($body);
         }
         return $this->responseJson();
     }
