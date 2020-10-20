@@ -17,7 +17,7 @@ class ApiRest
     protected $fullUrl = '';
 
     protected $json = [];
-    
+
     protected $query = [];
 
     protected $method = 'GET';
@@ -68,7 +68,7 @@ class ApiRest
     {
         return $this->query;
     }
-    
+
     public function setJson($json)
     {
         $this->json = $json;
@@ -101,7 +101,7 @@ class ApiRest
     {
         return $this->headers;
     }
-    
+
     /**
      * @param string $method
      */
@@ -216,5 +216,10 @@ class ApiRest
     {
         $response = $this->request();
         return json_decode($response->getBody()->getContents(),true);
+    }
+
+    public function mergeQuery($query)
+    {
+        $this->query = array_merge($this->query,$query);
     }
 }
