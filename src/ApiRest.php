@@ -26,6 +26,8 @@ class ApiRest
 
     protected $formParams = [];
 
+    protected $multipart = [];
+
     protected $body = [];
 
     protected $httpErrors = true;
@@ -36,17 +38,17 @@ class ApiRest
         $this->fullUrl .= $subUrl;
     }
 
-    public function addToHeaders($header,$value)
+    public function addToHeaders($header, $value)
     {
         $this->headers[$header] = $value;
     }
 
-    public function addToJson($key,$value)
+    public function addToJson($key, $value)
     {
         $this->json[$key] = $value;
     }
 
-    public function addToQuery($key,$value)
+    public function addToQuery($key, $value)
     {
         $this->query[$key] = $value;
     }
@@ -143,9 +145,27 @@ class ApiRest
         return $this->formParams;
     }
 
-    public function addFormParams($key,$value)
+    public function addFormParams($key, $value)
     {
         $this->formParams[$key] = $value;
+    }
+
+    /**
+     * @return array
+     */
+    public function getMultipart(): array
+    {
+        return $this->multipart;
+    }
+
+    public function addMultipart($key, $value)
+    {
+        $this->multipart[$key] = $value;
+    }
+
+    public function setMultipart(array $multipart)
+    {
+        $this->multipart = $multipart;
     }
 
 
@@ -166,7 +186,7 @@ class ApiRest
         return $this->body;
     }
 
-    public function addToBody($key,$value)
+    public function addToBody($key, $value)
     {
         $this->body[$key] = $value;
     }
@@ -189,18 +209,20 @@ class ApiRest
             'query' => $this->getQuery()
         ];
 
-        if(!empty($this->getBody())) {
+        if (!empty($this->getBody())) {
             $options['body'] = $this->getBody();
-        } elseif(!empty($this->getJson())) {
+        } elseif (!empty($this->getJson())) {
             $options['json'] = $this->getJson();
-        } elseif(!empty($this->getFormParams())) {
+        } elseif (!empty($this->getFormParams())) {
             $options['form_params'] = $this->getFormParams();
+        } elseif (!empty($this->getMultipart())) {
+            $options['multipart'] = $this->getMultipart();
         }
 
         $options['http_errors'] = $this->httpErrors;
 
         $url = $this->getUrl();
-        $method =  $this->getMethod();
+        $method = $this->getMethod();
         $this->clear();
 
         $response = GuzzleSingleton::getInstance()->getHttpClient()->request(
@@ -215,11 +237,11 @@ class ApiRest
     public function responseJson()
     {
         $response = $this->request();
-        return json_decode($response->getBody()->getContents(),true);
+        return json_decode($response->getBody()->getContents(), true);
     }
 
     public function mergeQuery($query)
     {
-        $this->query = array_merge($this->query,$query);
+        $this->query = array_merge($this->query, $query);
     }
 }
