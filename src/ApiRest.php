@@ -169,19 +169,13 @@ class ApiRest
     }
 
 
-    /**
-     * @param array $body
-     */
-    public function setBody(array $body): void
+    public function setBody($body): void
     {
         $this->body = $body;
     }
 
 
-    /**
-     * @return array
-     */
-    public function getBody(): array
+    public function getBody()
     {
         return $this->body;
     }
