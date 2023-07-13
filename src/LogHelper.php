@@ -83,9 +83,10 @@ class LogHelper
         dump(self::exceptionToArray($exception));
     }
 
-    public static function variable($variable)
+    public static function variable($variable, $title = '')
     {
-        self::info('Logged variable: ' . print_r($variable, true));
+        $loggedText = blank($title) ? "Logged variable: " : "$title: ";
+        self::info($loggedText . print_r($variable, true));
     }
 
     public static function writeToDb($record)
